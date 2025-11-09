@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C Language Course – Increment, Arithmetic, and Basic Programs</title>
+</head>
+<body>
+
+<h1>Operators</h1>
+<b>Question:</b> 1.Write a program to show that example of pre-increment.
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 5;
+    int b = ++a; // pre-increment
+    printf("After pre-increment, a = %d, b = %d\n", a, b);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+After pre-increment, a = 6, b = 6
+</pre>
+<hr>
+
+<h2>2. Program – Example of Post-Increment</h2>
+<b>Question:</b> Write a program to show that example of post-increment.
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 5;
+    int b = a++; // post-increment
+    printf("After post-increment, a = %d, b = %d\n", a, b);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+After post-increment, a = 6, b = 5
+</pre>
+<hr>
+
+<h2>3.Program – Example of Pre-Decrement</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 5;
+    int b = --a; // pre-decrement
+    printf("After pre-decrement, a = %d, b = %d\n", a, b);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+After pre-decrement, a = 4, b = 4
+</pre>
+<hr>
+
+<h2>4.Program – Example of Post-Decrement</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 5;
+    int b = a--; // post-decrement
+    printf("After post-decrement, a = %d, b = %d\n", a, b);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+After post-decrement, a = 4, b = 5
+</pre>
+<hr>
+
+<h2>5. Program – Perform Arithmetic Operations</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+
+    printf("Enter two numbers for addition: ");
+    scanf("%d%d", &a, &b);
+    printf("Addition = %d\n", a + b);
+
+    printf("Enter two numbers for subtraction: ");
+    scanf("%d%d", &a, &b);
+    printf("Subtraction = %d\n", a - b);
+
+    printf("Enter two numbers for multiplication: ");
+    scanf("%d%d", &a, &b);
+    printf("Multiplication = %d\n", a * b);
+
+    printf("Enter two numbers for division: ");
+    scanf("%d%d", &a, &b);
+    printf("Division = %.2f\n", (float)a / b);
+
+    printf("Enter two numbers for remainder: ");
+    scanf("%d%d", &a, &b);
+    printf("Remainder = %d\n", a % b);
+
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter two numbers for addition: 10 5
+Addition = 15
+Enter two numbers for subtraction: 8 3
+Subtraction = 5
+Enter two numbers for multiplication: 4 2
+Multiplication = 8
+Enter two numbers for division: 10 2
+Division = 5.00
+Enter two numbers for remainder: 7 3
+Remainder = 1
+</pre>
+<hr>
+
+<h2>6.Program – Print Last Digit of a Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    printf("Last digit = %d\n", n % 10);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 1234
+Last digit = 4
+</pre>
+<hr>
+
+<h2>7.Program – Print Right Hand Side of Decimal Point</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    float n;
+    printf("Enter a decimal number: ");
+    scanf("%f", &n);
+    int integerPart = (int)n;
+    float decimalPart = n - integerPart;
+    printf("Right hand side of decimal = %.3f\n", decimalPart);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a decimal number: 45.678
+Right hand side of decimal = 0.678
+</pre>
+<hr>
+
+<h2>8.Program – Find Cube of a Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    printf("Cube = %d\n", n * n * n);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 4
+Cube = 64
+</pre>
+<hr>
+
+<h2>9.Program – Round Off Float Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    float n;
+    printf("Enter a float number: ");
+    scanf("%f", &n);
+    printf("Rounded number = %.0f\n", round(n));
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a float number: 4.7
+Rounded number = 5
+</pre>
+<hr>
+
+<h2>10. Program – Convert Lowercase to Uppercase</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char ch;
+    printf("Enter lowercase character: ");
+    scanf(" %c", &ch);
+    printf("Uppercase = %c\n", ch - 32);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter lowercase character: a
+Uppercase = A
+</pre>
+<hr>
+
+<h2>11. Program – Calculate Average Marks of Students</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    float marks, sum = 0, avg;
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+    for (int i = 1; i <= n; i++) {
+        printf("Enter marks of student %d: ", i);
+        scanf("%f", &marks);
+        sum += marks;
+    }
+    avg = sum / n;
+    printf("Average Marks = %.2f\n", avg);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter number of students: 3
+Enter marks of student 1: 70
+Enter marks of student 2: 80
+Enter marks of student 3: 90
+Average Marks = 80.00
+</pre>
+<hr>
+
+<h2>12.Program – Calculate Simple Interest</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    float P, R, T, SI;
+    printf("Enter Principal, Rate, Time: ");
+    scanf("%f%f%f", &P, &R, &T);
+    SI = (P * R * T) / 100;
+    printf("Simple Interest = %.2f\n", SI);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter Principal, Rate, Time: 1000 5 2
+Simple Interest = 100.00
+</pre>
+
+</body>
+</html>

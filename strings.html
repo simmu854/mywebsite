@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C Language – String Handling Programs</title>
+</head>
+<body>
+
+<h1>Strings</h1>
+<b>Question:</b>1. Enter a string from user and convert it into uppercase.
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    for (int i = 0; str[i] != '\0'; i++)
+        str[i] = toupper(str[i]);
+    printf("Uppercase: %s\n", str);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: hello world
+Uppercase: HELLO WORLD
+</pre>
+<hr>
+
+<h2>2.Program – Convert String to Lowercase</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    for (int i = 0; str[i] != '\0'; i++)
+        str[i] = tolower(str[i]);
+    printf("Lowercase: %s\n", str);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: HELLO WORLD
+Lowercase: hello world
+</pre>
+<hr>
+
+<h2>3.Program – Convert String to Sentence Case</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    str[0] = toupper(str[0]);
+    for (int i = 1; str[i] != '\0'; i++)
+        str[i] = tolower(str[i]);
+    printf("Sentence Case: %s\n", str);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: hELLO wORLD
+Sentence Case: Hello world
+</pre>
+<hr>
+
+<h2>4.Program – Convert String to Title Case</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    int i;
+    str[0] = toupper(str[0]);
+    for (i = 1; str[i] != '\0'; i++) {
+        if (str[i - 1] == ' ')
+            str[i] = toupper(str[i]);
+        else
+            str[i] = tolower(str[i]);
+    }
+    printf("Title Case: %s\n", str);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: welcome to c language
+Title Case: Welcome To C Language
+</pre>
+<hr>
+
+<h2>5.Program – Convert String to Toggle Case</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (islower(str[i]))
+            str[i] = toupper(str[i]);
+        else if (isupper(str[i]))
+            str[i] = tolower(str[i]);
+    }
+    printf("Toggle Case: %s\n", str);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: HeLLo WoRLd
+Toggle Case: hEllO wOrlD
+</pre>
+<hr>
+
+<h2>6.Program – Find Length of String</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    printf("Length = %d\n", strlen(str));
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Hello
+Length = 5
+</pre>
+<hr>
+
+<h2>7.Program – Compare Two Strings</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str1[100], str2[100];
+    printf("Enter first string: ");
+    gets(str1);
+    printf("Enter second string: ");
+    gets(str2);
+    if (strcmp(str1, str2) == 0)
+        printf("Strings are equal.\n");
+    else
+        printf("Strings are not equal.\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter first string: apple
+Enter second string: apple
+Strings are equal.
+</pre>
+<hr>
+
+<h2>8.Program – Concatenate Two Strings</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str1[100], str2[100];
+    printf("Enter first string: ");
+    gets(str1);
+    printf("Enter second string: ");
+    gets(str2);
+    strcat(str1, str2);
+    printf("Concatenated String: %s\n", str1);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter first string: Hello
+Enter second string: World
+Concatenated String: HelloWorld
+</pre>
+<hr>
+
+<h2>9.Program – Copy String into Another</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char src[100], dest[100];
+    printf("Enter a string: ");
+    gets(src);
+    strcpy(dest, src);
+    printf("Copied String: %s\n", dest);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: ChatGPT
+Copied String: ChatGPT
+</pre>
+<hr>
+
+<h2>10.Program – Print Character by Index</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str[100];
+    int n;
+    printf("Enter a string: ");
+    gets(str);
+    printf("Enter index number: ");
+    scanf("%d", &n);
+    if (n &lt; strlen(str))
+        printf("Character: %c\n", str[n]);
+    else
+        printf("Out of bound\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Hello
+Enter index number: 2
+Character: l
+</pre>
+<hr>
+
+<h2>11.Program – Print Each Character on New Line</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    for (int i = 0; str[i] != '\0'; i++)
+        printf("%c\n", str[i]);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Cat
+C
+a
+t
+</pre>
+<hr>
+
+<h2>12.Program – Copy Reverse String</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str[100], rev[100];
+    printf("Enter a string: ");
+    gets(str);
+    int len = strlen(str);
+    for (int i = 0; i &lt; len; i++)
+        rev[i] = str[len - i - 1];
+    rev[len] = '\0';
+    printf("Reversed String: %s\n", rev);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Hello
+Reversed String: olleH
+</pre>
+<hr>
+
+<h2>13.Program – Print ASCII Difference Between Two Strings</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str1[100], str2[100];
+    printf("Enter first string: ");
+    gets(str1);
+    printf("Enter second string: ");
+    gets(str2);
+    int len = strlen(str1);
+    for (int i = 0; i &lt; len; i++)
+        printf("Difference at %d = %d\n", i, str1[i] - str2[i]);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter first string: abc
+Enter second string: abd
+Difference at 0 = 0
+Difference at 1 = 0
+Difference at 2 = -1
+</pre>
+<hr>
+
+<h2>14.Program – Check if Character Exists</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str[100], ch;
+    printf("Enter a string: ");
+    gets(str);
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+    if (strchr(str, ch))
+        printf("Character exists.\n");
+    else
+        printf("Character not found.\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Hello
+Enter a character: e
+Character exists.
+</pre>
+<hr>
+
+<h2>15.Program – Find Position of Character</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str[100], ch;
+    printf("Enter a string: ");
+    gets(str);
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+    char *pos = strchr(str, ch);
+    if (pos)
+        printf("Found at index %ld\n", pos - str);
+    else
+        printf("Character not found\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Hello
+Enter a character: l
+Found at index 2
+</pre>
+<hr>
+
+<h2>16. Program – Count Vowels in a String</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char str[100];
+    int count = 0;
+    printf("Enter a string: ");
+    gets(str);
+    for (int i = 0; str[i] != '\0'; i++) {
+        char ch = tolower(str[i]);
+        if (ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u')
+            count++;
+    }
+    printf("Total vowels = %d\n", count);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Education
+Total vowels = 5
+</pre>
+<hr>
+
+<h2>17.Program – Print Character at Given Index</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str[100];
+    int n;
+    printf("Enter a string: ");
+    gets(str);
+    printf("Enter index number: ");
+    scanf("%d", &n);
+    if (n &lt; strlen(str))
+        printf("Character = %c\n", str[n]);
+    else
+        printf("Out of bound\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: Hello
+Enter index number: 4
+Character = o
+</pre>
+<hr>
+
+<h2>18.Program – Palindrome String (Using Reverse)</h2>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char str[100], rev[100];
+    printf("Enter a string: ");
+    gets(str);
+    strcpy(rev, str);
+    strrev(rev);
+    if (strcmp(str, rev) == 0)
+        printf("Palindrome String\n");
+    else
+        printf("Not Palindrome\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a string: madam
+Palindrome String
+</pre>
+<hr>
+
+<h2>19.Program – Enter Student Data (Roll, Name, Class, Marks)</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int roll;
+    char name[50], className[20];
+    float marks[5], total = 0, avg;
+
+    printf("Enter Roll No: ");
+    scanf("%d", &roll);
+    printf("Enter Name: ");
+    scanf("%s", name);
+    printf("Enter Class: ");
+    scanf("%s", className);
+
+    for (int i = 0; i &lt; 5; i++) {
+        printf("Enter marks of subject %d: ", i + 1);
+        scanf("%f", &marks[i]);
+        total += marks[i];
+    }
+
+    avg = total / 5;
+    printf("\nRoll No: %d\nName: %s\nClass: %s\nTotal: %.2f\nAverage: %.2f\n",
+           roll, name, className, total, avg);
+
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter Roll No: 101
+Enter Name: Rahul
+Enter Class: 10th
+Enter marks of subject 1: 80
+Enter marks of subject 2: 85
+Enter marks of subject 3: 90
+Enter marks of subject 4: 75
+Enter marks of subject 5: 95
+
+Roll No: 101
+Name: Rahul
+Class: 10th
+Total: 425.00
+Average: 85.00
+</pre>
+
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>23 Simple C Programs</title>
+</head>
+<body>
+
+<h1> DECISION CONTROL STRUCTURE</h1>
+
+<h2>1. Enter a number and check if it is Positive, Negative or Zero</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    if(num > 0)
+        printf("Positive\n");
+    else if(num &lt; 0)
+        printf("Negative\n");
+    else
+        printf("Zero\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: -5
+Negative
+</pre>
+<HR>
+
+<h2>2. Enter a number and check Odd or Even</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    if(num % 2 == 0)
+        printf("Even\n");
+    else
+        printf("Odd\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 7
+Odd
+</pre>
+<HR>
+<h2>3. Enter a number and check number of digits (1 to 5)</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    if(num >= -9 && num <= 9)
+        printf("1 digit\n");
+    else if(num >= -99 && num <= 99)
+        printf("2 digits\n");
+    else if(num >= -999 && num <= 999)
+        printf("3 digits\n");
+    else if(num >= -9999 && num <= 9999)
+        printf("4 digits\n");
+    else if(num >= -99999 && num <= 99999)
+        printf("5 digits\n");
+    else
+        printf("More than 5 digits\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 245
+3 digits
+</pre>
+<HR>
+
+<h2>4. Grade based on marks</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int marks;
+    printf("Enter marks: ");
+    scanf("%d", &marks);
+    if(marks &lt; 40)
+        printf("Fail\n");
+    else if(marks &lt; 60)
+        printf("C Grade\n");
+    else if(marks &lt; 80)
+        printf("B Grade\n");
+    else if(marks &lt;= 100)
+        printf("A Grade\n");
+    else
+        printf("Invalid marks\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter marks: 85
+A Grade
+</pre>
+<HR>
+
+<h2>5. Check if a number is decimal or not</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    float num;
+    printf("Enter a number: ");
+    scanf("%f", &num);
+    if(num == (int)num)
+        printf("Not a decimal\n");
+    else
+        printf("Decimal number\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 12.5
+Decimal number
+</pre>
+<HR>
+
+<h2>6. Convert positive to negative and vice versa</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    num = -num;
+    printf("Converted number: %d\n", num);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 8
+Converted number: -8
+</pre>
+<HR>
+<h2>7. Check whether character is alphabet or not</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char ch;
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+    if((ch &gt;= 'A' && ch &lt;= 'Z') || (ch &gt;= 'a' && ch &lt;= 'z'))
+        printf("Alphabet\n");
+    else
+        printf("Not an alphabet\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a character: a
+Alphabet
+</pre>
+<HR>
+
+<h2>8. Negative → square it, Positive → add 20</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    if(num &lt; 0)
+        printf("Square: %d\n", num*num);
+    else
+        printf("Incremented: %d\n", num + 20);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 5
+Incremented: 25
+</pre>
+<HR>
+
+<h2>9. Check if number is negative or positive and print absolute value</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    if(num &gt;= 0)
+        printf("Positive\n");
+    else
+        printf("Negative\n");
+    printf("Absolute value: %d\n", abs(num));
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: -9
+Negative
+Absolute value: 9
+</pre>
+<hR>
+
+<h2>10. Compare two numbers</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+    if(a &gt; b)
+        printf("%d is greater\n", a);
+    else
+        printf("%d is greater\n", b);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter two numbers: 4 7
+7 is greater
+</pre>
+<HR>
+
+<h2>11. Check if number is divisible by 4 or not</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    if(num % 4 == 0)
+        printf("Divisible by 4\n");
+    else
+        printf("Not divisible by 4\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 16
+Divisible by 4
+</pre>
+<HR>
+
+<h2>12. Enter four characters and check if all are equal</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char a, b, c, d;
+    printf("Enter four characters: ");
+    scanf(" %c %c %c %c", &a, &b, &c, &d);
+    if(a == b && b == c && c == d)
+        printf("All are equal\n");
+    else
+        printf("Not equal\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter four characters: a a a a
+All are equal
+</pre>
+<HR>
+<h2>13. Enter three numbers and find the greatest</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a, b, c;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+    if(a &gt;= b && a &gt;= c)
+        printf("%d is greatest\n", a);
+    else if(b &gt;= a && b &gt;= c)
+        printf("%d is greatest\n", b);
+    else
+        printf("%d is greatest\n", c);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter three numbers: 4 9 6
+9 is greatest
+</pre>
+<HR>
+<h2>14. Print months having entered number of days</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int days;
+    printf("Enter number of days: ");
+    scanf("%d", &days);
+    if(days == 28 || days == 29)
+        printf("February\n");
+    else if(days == 30)
+        printf("April, June, September, November\n");
+    else if(days == 31)
+        printf("January, March, May, July, August, October, December\n");
+    else
+        printf("Invalid\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter number of days: 30
+April, June, September, November
+</pre>
+<HR>
+
+<h2>15. One digit number to words</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("Enter one digit number: ");
+    scanf("%d", &n);
+    switch(n) {
+        case 0: printf("Zero\n"); break;
+        case 1: printf("One\n"); break;
+        case 2: printf("Two\n"); break;
+        case 3: printf("Three\n"); break;
+        case 4: printf("Four\n"); break;
+        case 5: printf("Five\n"); break;
+        case 6: printf("Six\n"); break;
+        case 7: printf("Seven\n"); break;
+        case 8: printf("Eight\n"); break;
+        case 9: printf("Nine\n"); break;
+        default: printf("Invalid\n");
+    }
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter one digit number: 4
+Four
+</pre>
+<HR>
+<h2>16. Compare two characters and find difference if not same</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char a, b;
+    printf("Enter two characters: ");
+    scanf(" %c %c", &a, &b);
+    if(a == b)
+        printf("Both are same\n");
+    else
+        printf("Not same, difference = %d\n", (a - b &gt; 0) ? a - b : b - a);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter two characters: a d
+Not same, difference = 3
+</pre>
+<HR>
+<h2>17. Greatest of three numbers</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a, b, c;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+    if(a &gt;= b && a &gt;= c)
+        printf("%d is greatest\n", a);
+    else if(b &gt;= a && b &gt;= c)
+        printf("%d is greatest\n", b);
+    else
+        printf("%d is greatest\n", c);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter three numbers: 4 7 2
+7 is greatest
+</pre>
+<HR>
+<h2>18. Two-digit number print each digit in words</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("Enter two-digit number: ");
+    scanf("%d", &n);
+    if(n &gt;= 10 && n &lt;= 99)
+        printf("%c %c\n", n/10 + '0', n%10 + '0');
+    else
+        printf("Invalid\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter two-digit number: 50
+5 0
+</pre>
+<HR>
+<h2>19. Check character type (uppercase, lowercase, digit, special)</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char ch;
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+    if(ch &gt;= 'A' && ch &lt;= 'Z')
+        printf("Uppercase\n");
+    else if(ch &gt;= 'a' && ch &lt;= 'z')
+        printf("Lowercase\n");
+    else if(ch &gt;= '0' && ch &lt;= '9')
+        printf("Digit\n");
+    else
+        printf("Special character\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a character: $
+Special character
+</pre>
+<HR>
+<h2>20. Check Leap Year or Not</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int year;
+    printf("Enter a year: ");
+    scanf("%d", &year);
+    if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+        printf("Leap Year\n");
+    else
+        printf("Not a Leap Year\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a year: 2024
+Leap Year
+</pre>
+<HR>
+<h2>21. Check valid date</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int d, m, y;
+    printf("Enter date (dd mm yyyy): ");
+    scanf("%d %d %d", &d, &m, &y);
+
+    if(m &lt; 1 || m &gt; 12 || d &lt; 1 || d &gt; 31)
+        printf("Invalid Date\n");
+    else if((m == 4 || m == 6 || m == 9 || m == 11) && d &gt; 30)
+        printf("Invalid Date\n");
+    else if(m == 2) {
+        int leap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+        if((leap && d &gt; 29) || (!leap && d &gt; 28))
+            printf("Invalid Date\n");
+        else
+            printf("Valid Date\n");
+    }
+    else
+        printf("Valid Date\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter date (dd mm yyyy): 31 4 2023
+Invalid Date
+</pre>
+<HR>
+<h2>22. Find age (difference between DOB and current date)</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int cy, cm, cd, by, bm, bd, age;
+    printf("Enter current date (dd mm yyyy): ");
+    scanf("%d %d %d", &cd, &cm, &cy);
+    printf("Enter birth date (dd mm yyyy): ");
+    scanf("%d %d %d", &bd, &bm, &by);
+
+    age = cy - by;
+    if(cm &lt; bm || (cm == bm && cd &lt; bd))
+        age--;
+
+    printf("Your age is: %d years\n", age);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter current date (dd mm yyyy): 9 11 2025
+Enter birth date (dd mm yyyy): 15 8 2000
+Your age is: 25 years
+</pre>
+<HR>
+<h2>23. Calculate area and perimeter of rectangle</h2>
+<b>Code:</b>
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    float l, b, area, perimeter;
+    printf("Enter length and breadth: ");
+    scanf("%f %f", &l, &b);
+    area = l * b;
+    perimeter = 2 * (l + b);
+    printf("Area = %.2f\nPerimeter = %.2f\n", area, perimeter);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter length and breadth: 5 3
+Area = 15.00
+Perimeter = 16.00
+</pre>
+
+</body>
+</html>

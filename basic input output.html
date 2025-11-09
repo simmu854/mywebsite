@@ -1,0 +1,169 @@
+<html>
+    <head></head>
+    <body>
+        <h2>1. Write a program to print the message: Today i made my first c program</h2>
+        <h2><b><pre>code :include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    printf("Today I made my first C Program.");<br>
+}
+</b></pre></h2>
+<h2><b>OUTPUT : Today I made my first C Program.
+</b></h2>
+<hr>
+    
+<h2>2. Write a program to read a character from the keyboard and display it on the screen.</h2>
+<h2><b><pre>code : #include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    char ch;<br>
+    printf("Enter a character: ");<br>
+    scanf("%c", &ch);<br>
+    printf("You entered: %c", ch);<br>
+}<br>
+</b></pre></h2>
+<h2><b>OUTPUT : Enter a character: A<BR>
+You entered: A
+</b></h2>
+<hr>
+<h2>3. Write a program to read only 4 characters from the keyboard and display it on the screen in a separate line.</h2>
+<H2><B><PRE>code :#include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    char a, b, c, d;<br>
+    printf("Enter 4 characters: ");<br>
+    scanf("%c%c%c%c", &a, &b, &c, &d);<br>
+    printf("%c\n%c\n%c\n%c\n", a, b, c, d);<br>
+}
+</PRE></B></H2>
+<h2><b>OUTPUT : Enter 4 characters: abcd<BR>
+a<BR>
+b<BR>
+c<BR>
+d<BR>
+</b></h2>
+<hr>
+<h2>4. Write a program to print your name at center of the first line?</h2>
+<H2><B><PRE>code : #include &lt;stdio.h&gt;<br>
+#include <conio.h><br>
+
+void main() {<br>
+    clrscr();<br>
+    gotoxy(35, 1);<br>
+    printf("YourName");<br>
+    getch();<br>
+}
+</PRE></B></H2>
+<h2><b>OUTPUT : Your name will appear centered in the first line <BR>of the screen.</b></h2>
+    <hr>
+<h2>5. Write a program to store single quote and print that variable to show single quote on output screen.</h2>
+<H2><B><PRE>code : #include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    char ch = '\'';<br>
+    printf("Single quote is: %c", ch);<br>
+}
+</PRE></B></H2>
+<h2><b>OUTPUT : Single quote is: '
+</b></h2>
+<hr>
+<h2>6. Write a program for printing your name on output screen but your name should blink 5 times</h2>
+<H2><B><PRE>code : #include &lt;stdio.h&gt;
+
+void main() {<br>
+    int i;<br>
+    clrscr();<br>
+    for (i = 0; i < 5; i++) {<br>
+        gotoxy(35, 12);<br>
+        printf("YourName");<br>
+        gotoxy(35, 12);<br>
+        printf("         ");  // clear name
+        
+    }</PRE></B></H2>
+    <h2><b>OUTPUT :Your name blinks 5 times at the center of the screen.</b></h2>
+    <hr>
+<h2>7. Write a program to print your name at center of the first line ?</h2>
+<H2><B><PRE>code : #include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    
+    gotoxy(35, 1);<br>
+    printf("YourName");<br>
+}    
+
+</PRE></B></H2>
+<h2><b>OUTPUT : Your name appears center of screen.</b></h2>
+<hr>
+<h2>9. Write a program to print your name at the center of the page ?</h2>
+<h2><b><pre>code:#include &lt;stdio.h&gt;
+
+void main() {<br>
+    clrscr();<br>
+    gotoxy(35, 12); // roughly center of 80x25 screen<br>
+    printf("YourName");<br>
+    
+}
+</pre></b></h2>
+<hr>
+
+<h2>11. Write a program for printing your name on output screen but your name should blink 5 times?</h2>
+<h2><b><pre>code :#include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    int i;<br>
+    for (i = 0; i < 5; i++) {<br>
+        gotoxy(35, 12);<br>
+        printf("YourName");<br>
+        gotoxy(35, 12);<Br>
+        printf("         ");<br>
+        
+    }
+}
+</pre></b></h2>
+<hr>
+<h2>12. Enter password display like ***** ?</h2>
+<h2><b><pre>code:#include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    char pass[20];<br>
+    int i = 0;<br>
+    char ch;<br>
+    printf("Enter password: ");<br>
+    while (1) {<br>
+        ch = getch();<br>
+        if (ch == 13) // Enter key<br>
+            break;<br>
+        pass[i++] = ch;<br>
+        printf("*");<br>
+    }<br>
+    pass[i] = '\0';<br>
+    printf("\nPassword entered successfully.");<br>
+}
+</pre></b></h2>
+<h2><b>OUTPUT: Enter password: ******<BR>
+Password entered successfully.
+</b></h2>
+<hr>
+<h2>13. Enter two character from user and print ASCII value ?</h2>
+<H2><B><PRE>code : #include &lt;stdio.h&gt;<br>
+
+void main() {<br>
+    char a, b;<br>
+    printf("Enter two characters: ");<br>
+    scanf("%c %c", &a, &b);<br>
+    printf("ASCII of %c = %d\n", a, a);<br>
+    printf("ASCII of %c = %d\n", b, b);<br>
+}<br>
+</PRE></B></H2>
+<h2><b>OUTPUT : Enter two characters: A B<BR>
+ASCII of A = 65<BR>
+ASCII of B = 66<BR>
+</b></h2>
+<hr>
+<h2>14. Print all ASCII character 0 to 127 ?</h2>
+<H2><B><PRE>code : #include &lt;stdio.h&gt;<br>
+    int i;<br>
+    (for i=0;i<=127;i++)<br>
+    {printf("%c\n",i)}<br>
+</PRE></B></H2>
+<h2><b>OUTPUT : All characters from 0 to 127</b></h2>

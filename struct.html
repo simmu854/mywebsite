@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C Language – Structure Programs</title>
+</head>
+<body>
+
+<h1>Structures</h1>
+<b>Question:</b>1. Create structure of employee which contains emp.ID, name, and designation for 50 employees from user, and print details in tabular form.
+<pre>
+#include &lt;stdio.h&gt;
+
+struct Employee {
+    int id;
+    char name[50];
+    char designation[50];
+};
+
+int main() {
+    struct Employee emp[50];
+    int n;
+
+    printf("Enter number of employees (max 50): ");
+    scanf("%d", &n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("\nEnter details of employee %d\n", i + 1);
+        printf("Enter ID: ");
+        scanf("%d", &emp[i].id);
+        printf("Enter Name: ");
+        scanf("%s", emp[i].name);
+        printf("Enter Designation: ");
+        scanf("%s", emp[i].designation);
+    }
+
+    printf("\n%-10s %-20s %-20s\n", "Emp.ID", "Name", "Designation");
+    printf("-----------------------------------------------\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("%-10d %-20s %-20s\n", emp[i].id, emp[i].name, emp[i].designation);
+    }
+
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter number of employees (max 50): 2
+
+Enter details of employee 1
+Enter ID: 101
+Enter Name: Raj
+Enter Designation: Manager
+
+Enter details of employee 2
+Enter ID: 102
+Enter Name: Neha
+Enter Designation: Clerk
+
+Emp.ID     Name                 Designation
+-----------------------------------------------
+101        Raj                  Manager
+102        Neha                 Clerk
+</pre>
+<hr>
+
+<h2>2.Program – Employee Structure (Print Only Names)</h2>
+<b>Question:</b> Create structure of employee which contains emp.ID, name, and designation for 50 employees from user, and print only names of employees.
+<pre>
+#include &lt;stdio.h&gt;
+
+struct Employee {
+    int id;
+    char name[50];
+    char designation[50];
+};
+
+int main() {
+    struct Employee emp[50];
+    int n;
+
+    printf("Enter number of employees (max 50): ");
+    scanf("%d", &n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("\nEnter details of employee %d\n", i + 1);
+        printf("Enter ID: ");
+        scanf("%d", &emp[i].id);
+        printf("Enter Name: ");
+        scanf("%s", emp[i].name);
+        printf("Enter Designation: ");
+        scanf("%s", emp[i].designation);
+    }
+
+    printf("\nNames of Employees:\n");
+    for (int i = 0; i &lt; n; i++) {
+        printf("%s\n", emp[i].name);
+    }
+
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter number of employees (max 50): 3
+
+Enter details of employee 1
+Enter ID: 101
+Enter Name: Raj
+Enter Designation: Manager
+
+Enter details of employee 2
+Enter ID: 102
+Enter Name: Neha
+Enter Designation: Clerk
+
+Enter details of employee 3
+Enter ID: 103
+Enter Name: Ravi
+Enter Designation: Engineer
+
+Names of Employees:
+Raj
+Neha
+Ravi
+</pre>
+<hr>
+
+<h2>3.Program – Employee Structure (Print Each Character of Name with ID)</h2>
+<b>Question:</b> Create structure of employee which contains emp.ID, name, and designation for 50 employees from user, and print each name character with emp.ID in tabular form.
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct Employee {
+    int id;
+    char name[50];
+    char designation[50];
+};
+
+int main() {
+    struct Employee emp[50];
+    int n;
+
+    printf("Enter number of employees (max 50): ");
+    scanf("%d", &n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("\nEnter details of employee %d\n", i + 1);
+        printf("Enter ID: ");
+        scanf("%d", &emp[i].id);
+        printf("Enter Name: ");
+        scanf("%s", emp[i].name);
+        printf("Enter Designation: ");
+        scanf("%s", emp[i].designation);
+    }
+
+    printf("\n%-10s %-20s\n", "Emp.ID", "Name Characters");
+    printf("--------------------------------------\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("%-10d ", emp[i].id);
+        for (int j = 0; j &lt; strlen(emp[i].name); j++) {
+            printf("%c ", emp[i].name[j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter number of employees (max 50): 2
+
+Enter details of employee 1
+Enter ID: 101
+Enter Name: Raj
+Enter Designation: Manager
+
+Enter details of employee 2
+Enter ID: 102
+Enter Name: Neha
+Enter Designation: Clerk
+
+Emp.ID     Name Characters
+--------------------------------------
+101        R a j 
+102        N e h a 
+</pre>
+<hr>
+
+<h2>4.Program – Student Structure (Sort by Roll Number)</h2>
+<b>Question:</b> Enter student details like roll, name, fee, DOB and print all the details in ascending order of roll number.
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct Student {
+    int roll;
+    char name[50];
+    float fee;
+    char dob[15];
+};
+
+int main() {
+    struct Student s[50], temp;
+    int n;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("\nEnter details of student %d\n", i + 1);
+        printf("Enter Roll No: ");
+        scanf("%d", &s[i].roll);
+        printf("Enter Name: ");
+        scanf("%s", s[i].name);
+        printf("Enter Fee: ");
+        scanf("%f", &s[i].fee);
+        printf("Enter DOB (dd/mm/yyyy): ");
+        scanf("%s", s[i].dob);
+    }
+
+    // Sorting by roll number
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = i + 1; j &lt; n; j++) {
+            if (s[i].roll &gt; s[j].roll) {
+                temp = s[i];
+                s[i] = s[j];
+                s[j] = temp;
+            }
+        }
+    }
+
+    printf("\n%-10s %-20s %-10s %-15s\n", "Roll", "Name", "Fee", "DOB");
+    printf("-----------------------------------------------------\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("%-10d %-20s %-10.2f %-15s\n", s[i].roll, s[i].name, s[i].fee, s[i].dob);
+    }
+
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter number of students: 3
+
+Enter details of student 1
+Enter Roll No: 103
+Enter Name: Neha
+Enter Fee: 2500
+Enter DOB (dd/mm/yyyy): 12/06/2003
+
+Enter details of student 2
+Enter Roll No: 101
+Enter Name: Raj
+Enter Fee: 2200
+Enter DOB (dd/mm/yyyy): 05/08/2002
+
+Enter details of student 3
+Enter Roll No: 102
+Enter Name: Ravi
+Enter Fee: 2300
+Enter DOB (dd/mm/yyyy): 19/07/2003
+
+Roll       Name                 Fee        DOB
+-----------------------------------------------------
+101        Raj                  2200.00    05/08/2002
+102        Ravi                 2300.00    19/07/2003
+103        Neha                 2500.00    12/06/2003
+</pre>
+
+</body>
+</html>

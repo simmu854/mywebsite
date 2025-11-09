@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>25 Basic C Programs with Code and Output</title>
+</head>
+<body>
+
+<h1>Iterative control structure<br>(loops)</h1>
+<h2> 1.Enter a number from the user and find out the binary of that number.</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    printf("Binary: ");
+    for (int i = 31; i >= 0; i--) {
+        int k = n >> i;
+        if (k & 1)
+            printf("1");
+        else
+            printf("0");
+    }
+    printf("\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 5
+Binary: 00000000000000000000000000000101
+</pre>
+<hr>
+
+<h2>2.Program – Check if Number Divisible by Any Prime</h2>
+<b>Question:</b> Enter a number from the user and check that the number is divisible by any prime number or not.
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n, i, flag = 0;
+    int primes[] = {2, 3, 5, 7, 11, 13, 17, 19};
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for (i = 0; i < 8; i++) {
+        if (n % primes[i] == 0) {
+            printf("%d is divisible by %d\n", n, primes[i]);
+            flag = 1;
+        }
+    }
+    if (!flag)
+        printf("%d is not divisible by any prime number\n", n);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 35
+35 is divisible by 5
+7
+</pre>
+<hr>
+
+<h2>3.Program – Check Prime Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n, i, flag = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for (i = 2; i <= n/2; i++) {
+        if (n % i == 0) {
+            flag = 1;
+            break;
+        }
+    }
+    if (flag == 0)
+        printf("%d is a Prime Number\n", n);
+    else
+        printf("%d is Not a Prime Number\n", n);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 7
+7 is a Prime Number
+</pre>
+<hr>
+
+<h2>4.Program – Print All Digits Separately</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    printf("Digits:\n");
+    while (n > 0) {
+        printf("%d\n", n % 10);
+        n /= 10;
+    }
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 123
+Digits:
+3
+2
+1
+</pre>
+<hr>
+
+<h2>5. Program – Print Your Name 1 Lakh Times</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i <= 100000; i++) {
+        printf("YourName\n");
+    }
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+YourName
+YourName
+(repeated 100000 times)
+</pre>
+<hr>
+
+<h2>6.Program – Print Series 1 to 1 Lakh</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i <= 100000; i++)
+        printf("%d ", i);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>1 2 3 ... 100000</pre>
+<hr>
+
+<h2>7. Program – Print Series from 1 to User Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for (int i = 1; i <= n; i++)
+        printf("%d ", i);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 10
+1 2 3 4 5 6 7 8 9 10
+</pre>
+<hr>
+
+<h2>8.Program – Print a Number 100 Times</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for (int i = 1; i <= 100; i++)
+        printf("%d ", n);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 7
+7 7 7 ... (100 times)
+</pre>
+<hr>
+
+<h2>9.Program – Print All Odd Numbers from 1 to 100</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i <= 100; i++) {
+        if (i % 2 != 0)
+            printf("%d ", i);
+    }
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+1 3 5 7 ... 99
+</pre>
+<hr>
+
+<h2>10. Program – Table of 4 till 20</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i <= 20; i++)
+        printf("4 * %d = %d\n", i, 4 * i);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+4 * 1 = 4
+4 * 2 = 8
+...
+4 * 20 = 80
+</pre>
+<hr>
+
+<h2>11.Reverse a Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n, rev = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    while (n != 0) {
+        rev = rev * 10 + n % 10;
+        n /= 10;
+    }
+    printf("Reverse = %d\n", rev);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 123
+Reverse = 321
+</pre>
+<hr>
+
+<h2>12.Program – Simple Calculator (Choice Based)</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char ch;
+    int a, b;
+    while (1) {
+        printf("Enter your choice (1:Add 2:Sub 3:Mul 4:Div 5:Mod Q:Quit): ");
+        scanf(" %c", &ch);
+        if (ch == 'Q' || ch == 'q') break;
+        printf("Enter two numbers: ");
+        scanf("%d%d", &a, &b);
+        switch(ch) {
+            case '1': printf("Addition = %d\n", a + b); break;
+            case '2': printf("Subtraction = %d\n", a - b); break;
+            case '3': printf("Multiplication = %d\n", a * b); break;
+            case '4': printf("Division = %.2f\n", (float)a / b); break;
+            case '5': printf("Modulo = %d\n", a % b); break;
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter your choice (1:Add ...): 1
+Enter two numbers: 5 3
+Addition = 8
+</pre>
+<hr>
+
+<h2>13.Program – Check Palindrome Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n, temp, rev = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    temp = n;
+    while (n > 0) {
+        rev = rev * 10 + n % 10;
+        n /= 10;
+    }
+    if (rev == temp)
+        printf("Palindrome\n");
+    else
+        printf("Not Palindrome\n");
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 121
+Palindrome
+</pre>
+<hr>
+
+<h2>14.Program – Power of Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int base, exp, result = 1;
+    printf("Enter base and exponent: ");
+    scanf("%d%d", &base, &exp);
+    for (int i = 1; i <= exp; i++)
+        result *= base;
+    printf("Result = %d\n", result);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter base and exponent: 2 3
+Result = 8
+</pre>
+<hr>
+
+<h2>15.Program – Print First Digit of Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    while (n >= 10)
+        n /= 10;
+    printf("First digit = %d\n", n);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 987
+First digit = 9
+</pre>
+<hr>
+
+<h2>16. Program – Print Total from 0 to Number</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n, sum = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for (int i = 0; i <= n; i++)
+        sum += i;
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+</pre>
+<b>Output:</b>
+<pre>
+Enter a number: 5
+Sum = 15
+</pre>
+<hr>
+
+<h2>17.Program – Find Factorial</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n, fact = 1;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for (int i = 1; i <= n; i++)
+        fact *= i;
+    printf("Factorial = %d\n", fact);
+    return 0;
+}
